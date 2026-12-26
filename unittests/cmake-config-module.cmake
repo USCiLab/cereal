@@ -5,14 +5,17 @@ endif()
 get_filename_component(BINARY_DIR ${CMAKE_BINARY_DIR}/build ABSOLUTE)
 get_filename_component(INSTALL_DIR ${CMAKE_BINARY_DIR}/out ABSOLUTE)
 
-# cmake configure step for cereal
-file(MAKE_DIRECTORY ${BINARY_DIR}/cereal)
+# Specify both trees so an in-source CMakeCache.txt cannot redirect the
+# install-only configuration to the main build.
+if(CMAKE_VERSION VERSION_LESS 3.13)
+  set(cereal_dirs "-H${CMAKE_CURRENT_LIST_DIR}/.." "-B${BINARY_DIR}/cereal")
+else()
+  set(cereal_dirs -S "${CMAKE_CURRENT_LIST_DIR}/.." -B "${BINARY_DIR}/cereal")
+endif()
 execute_process(
-  COMMAND ${CMAKE_COMMAND}
+  COMMAND ${CMAKE_COMMAND} ${cereal_dirs}
     -DJUST_INSTALL_CEREAL=1
     -DCMAKE_INSTALL_PREFIX=${INSTALL_DIR}
-    ${CMAKE_CURRENT_LIST_DIR}/..
-  WORKING_DIRECTORY ${BINARY_DIR}/cereal
   RESULT_VARIABLE result
 )
 if(result)

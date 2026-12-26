@@ -91,7 +91,7 @@ if(CEREAL_INSTALL)
         ${configFile}
         INSTALL_DESTINATION ${configInstallDestination}
     )
-    if(${CMAKE_VERSION} VERSION_GREATER 3.13)
+    if(NOT CMAKE_VERSION VERSION_LESS 3.14)
         write_basic_package_version_file("${versionFile}" COMPATIBILITY SameMajorVersion ARCH_INDEPENDENT)
     else()
         write_basic_package_version_file("${versionFile}" COMPATIBILITY SameMajorVersion)
